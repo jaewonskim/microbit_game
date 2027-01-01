@@ -1,0 +1,40 @@
+name: Build MakeCode Arcade Firmware
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'space-dodge/**'
+      - '.github/workflows/build.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'space-dodge/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build space-dodge (micro:bit V2 / hwVariant n3)
+        working-directory: space-dodge
+        run: npx --yes makecode build
+
+      - name: Verify hex output
+        run: test -f space-dodge/built/n3/binary.hex && ls -lh space-dodge/built/n3/binary.hex
+
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: space-dodge-microbit-v2
+          path: space-dodge/built/n3/binary.hex
+          retention-days: 30

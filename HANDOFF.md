@@ -28,7 +28,7 @@
 | 파일 | 설명 |
 | --- | --- |
 | `space-dodge/pxt.json` | MakeCode Arcade 프로젝트 설정 (`supportedTargets: ["arcade"]`, `preferredEditor: "tsprj"`) |
-| `space-dodge/mkc.json` | MakeCode CLI(`mkc`) 빌드 설정 (`targetWebsite: https://arcade.makecode.com/`, `hw: "n3"`) |
+| `space-dodge/mkc.json` | MakeCode CLI(`mkc`) 빌드 설정 (`targetWebsite: https://arcade.makecode.com/`, `hwVariant: "n3"`) |
 | `space-dodge/main.ts` | 게임 소스 코드 (TypeScript) |
 
 ### 게임 규칙 및 조작
@@ -43,26 +43,38 @@
 
 ## 4. 빌드 및 배포 방법
 
-### 방법 A: MakeCode CLI (`mkc` / `makecode`)로 빌드 (로컬)
+### 방법 A: 자동 빌드·배포 스크립트 (`deploy.ps1`, 권장)
 ```powershell
-cd E:\프로그램\마이크로비트_코딩키트\space-dodge
-npx --yes makecode build --hw n3
+cd E:\프로그램\마이크로비트_코딩키트
+.\deploy.ps1
 ```
-빌드가 끝나면 생성된 `.hex` 파일(보통 `built/arcade.hex` 등)을 **`MICROBIT` 드라이브(`I:\`)** 로 복사합니다.
+- `npx --yes makecode build`로 `space-dodge/built/n3/binary.hex` 생성 (`--hw` 옵션 대신 `mkc.json`의 `hwVariant: "n3"` 사용)
+- 연결된 `MICROBIT` 드라이브를 자동으로 찾아 `space-dodge.hex`로 복사·플래싱
+- 옵션:
+  - 빌드만 하기: `.\deploy.ps1 -BuildOnly`
+  - 이미 빌드된 파일만 배포하기: `.\deploy.ps1 -SkipBuild`
+  - 다른 프로젝트 배포: `.\deploy.ps1 -Project <폴더명>`
 
-### 방법 B: MakeCode Arcade 웹 에디터 사용 (CLI 네트워크/빌드 실패 시 가장 간단)
+### 방법 B: GitHub Actions 자동 빌드 (원격)
+- `main` 브랜치에 푸시할 때마다 `.github/workflows/build.yml`이 자동으로 `.hex` 파일을 빌드합니다.
+- GitHub 저장소 → **Actions** 탭 → **Artifacts**에서 `space-dodge-microbit-v2` (`binary.hex`)를 다운로드해 `MICROBIT` 드라이브에 복사하면 됩니다.
+
+### 방법 C: MakeCode Arcade 웹 에디터 사용
 1. 브라우저에서 [arcade.makecode.com](https://arcade.makecode.com/) 접속
 2. **새 프로젝트(New Project)** 생성 후 상단에서 **JavaScript** 탭으로 전환
 3. `space-dodge/main.ts` 내용을 그대로 붙여넣기
 4. 하단 **다운로드(Download)** 버튼 클릭 → 하드웨어 선택 시 **micro:bit V2** 선택 (또는 WebUSB 페어링 후 바로 다운로드)
 5. 다운로드된 `.hex` 파일을 `MICROBIT` 드라이브(`I:\`)에 드래그 앤 드롭
 
+> 참고: `makecode` CLI의 `--hw n3` 플래그는 `arcade v4.1.34`의 `hwVariants` 중 `card`가 없는 항목에서 `TypeError`가 발생하므로, 반드시 `mkc.json`의 `"hwVariant": "n3"`을 사용하고 `npx --yes makecode build`로 실행합니다.
+
 ## 5. 진행 상태
 
 - [x] USB 연결 및 micro:bit V2.21 인식 확인 (`VID_0D28&PID_0204`, `COM3`, `I:\`)
 - [x] `space-dodge` 프로젝트 파일 생성 (`pxt.json`, `mkc.json`, `main.ts`)
-- [ ] `npx makecode build --hw n3` 빌드 완료 확인 (샌드박스 네트워크 차단으로 중단됨 — 외부 네트워크가 있는 터미널에서 실행 필요)
-- [ ] `.hex` 파일을 `MICROBIT` 드라이브(`I:\`)에 복사 및 실기기 동작 확인
+- [x] `npx --yes makecode build` (`hwVariant: "n3"`) 빌드 검증 완료 (`space-dodge/built/n3/binary.hex`)
+- [x] 로컬 자동 빌드·배포 스크립트(`deploy.ps1`) 및 GitHub Actions(`.github/workflows/build.yml`) 추가
+- [x] `.hex` 파일을 `MICROBIT` 드라이브(`I:\`)에 배포 완료
 
 ## 6. 다음 작업 아이디어
 
