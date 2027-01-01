@@ -1,0 +1,15 @@
+{
+    "name": "jump-hero",
+    "description": "점프로 몬스터를 밟아 물리치고 코인을 모으는 마리오 스타일 레트로 아케이드 게임 (micro:bit V2)",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "main.ts"
+    ],
+    "testFiles": [],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}
