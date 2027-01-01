@@ -1,0 +1,8 @@
+node_modules/
+built/
+.pxt/
+pxt_modules/
+*.hex
+*.uf2
+.DS_Store
+Thumbs.db

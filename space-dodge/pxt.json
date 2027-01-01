@@ -1,0 +1,15 @@
+{
+    "name": "space-dodge",
+    "description": "우주선으로 운석을 피하고 레이저로 부수며 별을 모으는 간단한 레트로 아케이드 게임 (micro:bit V2)",
+    "dependencies": {
+        "device": "*"
+    },
+    "files": [
+        "main.ts"
+    ],
+    "testFiles": [],
+    "supportedTargets": [
+        "arcade"
+    ],
+    "preferredEditor": "tsprj"
+}
